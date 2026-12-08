@@ -1,3 +1,7 @@
-# The Learning Village V0.8
+# The Learning Village V0.10
+Replace index.html in the existing learning-village repository. The latest V0.9 lessons, artwork, profiles, progress, and music are retained. The classroom Begin Today button is text-only. Chalkboard and headings use Patrick Hand; early literacy uses Andika. These web fonts are fetched online from Google Fonts, with local fallbacks if unavailable.
 
-Replace index.html in the existing GitHub Pages repository. All assets are embedded. The classroom chalkboard is now the main assignment navigator; any assignment can be selected, finished assignments are checked, the first incomplete task is highlighted, and completing a daily lesson returns to the schoolroom. Completed assignments can be reviewed without altering daily completion records. Free exploration remains gated by all daily assignments. Short landscape layouts use a two-column board. Existing profiles, artwork, curriculum and Garden Gate music are unchanged. New board prompts use device narration.
+## K5 soft welcome
+Download the welcome narration from the ElevenLabs generation in chat, rename it k5-welcome.mp3, and upload it next to index.html. The classroom speaker button will play the recording; if it is missing or unavailable the browser reads the same line. Existing lesson audio is unchanged. No API key is used or stored. The MP3 is not included in this ZIP because the ElevenLabs recording is supplied separately in the generation view.
+
+No live deployment has been performed. This release does not replace the classroom painting with the latest concept image.
