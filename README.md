@@ -1,15 +1,16 @@
-# The Learning Village — foundation preview 0.1
+# The Learning Village • V0.2 foundation preview
 
-Static, browser-local prototype, designed for GitHub Pages. Upload the files and the entire assets directory to the repository root. In Settings → Pages choose Deploy from a branch, main, / (root), Save. No server, API key, account or npm install is needed. For local testing run `python -m http.server 8000` in this folder and visit localhost:8000.
+## Deploy
+Upload only `index.html` to the root of `kendrytr/learning-village` on the `main` branch. Commit the replacement. All artwork, recorded narration and the opening jingle used by the page are embedded; no separate assets folder is required for this release. Old V0.1 files can stay in place because this page does not load them. No API key is needed.
 
-## What's included
-- Illustrated morning schoolroom and a sequential sample school day; customizable illustrated avatar, separate local learner profiles, saved progress, parent resource links, and exploration unlocked after the sample day.
-- `lessons.js` is data, `app.js` is the runtime, `style.css` is presentation. The sample day contains number selection, object picking, explanation, listening/initial-sound identification, an adult-confirmed paper activity and nature classification. Adding supported activity types uses lesson data instead of changes to the UI.
-- Previously recorded Bella clips for selected math prompts. New explanations and other subjects use browser speech synthesis. Browser speech and emoji picture choices are temporary, not final phonics instruction. The opening melody is the existing 4-second version, with a parent toggle and manual preview.
-- Local storage only, isolated from the prior Schoolhouse application. No personal data in this public repository. Not a secure parent gate or validated assessment.
+## Scope
+One sequential sample school day (orchard arithmetic, introductory phonics and word building, off-screen handwriting, and nature discovery); nine illustrated destinations after the daily completion gate, including five additional introductory activities (cottage, market, railway, music, studio). Multiple local learner profiles, six selectable illustrated portrait presets, parent progress summary, resource links, music setting and local progress export. Existing V0.1 local storage key is retained. A nickname is sufficient; personal data is never included in the deployment files.
 
-## Next work, before scaling
-Commission/generate cohesive orchard and library environments and matching interactive props, replace provisional icon and avatar art with consistent hand-painted art, verify narration cadence and phonemes with reviewed audio, build cumulative decoding/blending and other lesson templates, and complete the K–5 skill graph and first week. This is one sample day, not a complete kindergarten program. Exploration is a repeat-activity preview, not a fully navigable world. No automatic calendar rotation yet. No mastery claims based on lesson completion. Preserve child records locally and add export/import before production.
+## Limits
+This is not the finished visual experience or the full curriculum. Portraits are temporary selections extracted from the approved character artwork; independent watercolor hair, skin, clothes and accessories require a proper layered illustration set. The nine environment images were produced as a clean scene atlas; some are relatively low resolution. Some picture-choice symbols still use emoji. The exploration gallery is not yet a navigable map. Several scenes have portrait framing; others are responsive landscape art. Bella's existing arithmetic audio is included, but new narration uses browser speech synthesis when available, and phonics sounds need reviewed recordings. Existing audio cadence and jingle are not newly recorded. The opening tune is triggered by the child's tap on arrival to respect browser audio policies. Lesson completion is not validated mastery; there is only one assigned sample day, and local storage is not cross-device sync. The export button saves a JSON copy; importing a backup is not implemented. Parent area is not a security boundary.
 
-## Assets
-Schoolroom and village are approved standalone concept illustrations, not cropped from UI mockups. Existing orchard and stream artwork and Bella MP3s are reused as prototype assets. External worksheets remain links rather than copied PDFs.
+## Source and build
+The editable source keeps `app.js`, `lessons.js`, `style.css` and `assets/` separate. Run `python build.py` in the source folder to rebuild the bundled `index.html`. Deploy just the generated index. Future lesson data can use the supported activity types without changing the engine; a proper multi-day scheduling system is still needed.
+
+## Test notes
+Local Chromium rendered the bundled HTML with a simulated localStorage implementation because direct file and server navigation were blocked by the test environment. Tested the full sample-day sequence, incorrect answer, apple picking, word building, all nine exploration destinations and five extra activities, separate learner profiles, image decoding and number-choice visibility at 320×568, 390×844, 768×1024, 844×390 and 1280×800. One Bella clip's metadata decoded successfully. Live deployment, physical devices, actual browser persistence across reloads and end-to-end audio quality have not been verified.
