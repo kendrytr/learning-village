@@ -7,7 +7,7 @@ p.add_argument('--dry-run',action='store_true')
 a=p.parse_args()
 if a.max_clips<0:p.error('max-clips must be nonnegative')
 # To change narrator, replace the default ID or provide ELEVENLABS_VOICE_ID in the workflow environment.
-voice=os.environ.get('ELEVENLABS_VOICE_ID') or 'Je3Z8Ghzq25jdLnruaWg'
+voice=os.environ.get('ELEVENLABS_VOICE_ID') or 'KawCxeVfqUJwiBiqmHEh'
 model=os.environ.get('ELEVENLABS_MODEL_ID') or 'eleven_multilingual_v2'
 # Phoneme tags are supported by the English Flash v2 model. Audit pronunciation before classroom use.
 phonemes={'@phoneme:a':('æ','a'),'@phoneme:m':('m','m'),'@phoneme:s':('s','s'),'@phoneme:t':('t','t')}
@@ -15,7 +15,7 @@ root=pathlib.Path(__file__).resolve().parent
 if not (root/'narration-prompts.json').exists():root=root.parent
 prompts=json.loads((root/'narration-prompts.json').read_text())
 assert isinstance(prompts,list) and all(isinstance(t,str) and t.strip() for t in prompts)
-out=root/'audio'/'k5'; manifest_path=out/'manifest.json'
+out=root/'audio'/'k5'/'willow'; manifest_path=out/'manifest.json'
 old=json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
 # Prioritize isolated sounds and corrected number clips when running a limited batch.
 def priority(t):return (0 if t.startswith('@phoneme:') else 1 if t in ['One.','Two.','Three.','Four.','Five.'] else 2,t)
@@ -47,8 +47,8 @@ for i,(prompt,name,clip_model,spoken) in enumerate(selected,1):
 ready={t:f for t,f in entries.items() if (out/f).exists() and (out/f).stat().st_size>100}
 # Avoid mixing narrators during a partial voice change. Keep existing manifest until full new bank is ready.
 changed=any(t in old and old[t]!=f for t,f in entries.items())
-if changed and len(ready)<len(entries):
-    print('A voice/model change is in progress; old manifest preserved until the new bank is complete.')
+if len(ready)<len(entries):
+    print('Mrs. Willow bank is incomplete; no new manifest is published until all requested clips are ready.')
 else:
     tmp=manifest_path.with_suffix('.tmp');tmp.write_text(json.dumps(ready,indent=2,ensure_ascii=False)+'\n');tmp.replace(manifest_path)
 print(f'{len(ready)}/{len(entries)} requested clips ready.')
