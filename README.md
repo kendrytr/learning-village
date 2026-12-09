@@ -11,3 +11,4 @@ This is a manually triggered batch generator. It does not use credits unless you
 Voice: K5 Soft, ID Je3Z8Ghzq25jdLnruaWg. Default API model: eleven_multilingual_v2 (different rendering model from original creative v4 recordings; compare a small batch before generating everything). Set repository Actions variable ELEVENLABS_MODEL_ID to another supported model if desired. Existing K5 recordings in the app take priority. Parent-led oral phonics checks remain parent-led. This pack covers available starter prompts, not a future full K–5 curriculum. Update the prompt JSON for new lessons (the app's developer-console `exportK5Prompts()` returns the current bank).
 
 No live API requests or deployments were performed in this environment.
+K5 Soft narration integrated.
