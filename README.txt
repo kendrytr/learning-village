@@ -1,0 +1,1 @@
+Upload index.html and grade3.html to the root of learning-village. Do not replace existing audio or narration workflow. Opening audio is embedded from the supplied screen recording. Grade 3 is a separate trial. Existing kindergarten localStorage keys unchanged. Ribbon removed; human profiles preserved. Schoolroom is color-graded, not repainted.
